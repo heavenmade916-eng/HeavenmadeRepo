@@ -1,0 +1,304 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * HeavenMade Design System
+ * Aesthetic dark Christian app. Deep midnight navy + warm divine gold.
+ * All colors oklch. Glassmorphism, animated grid, divine glow.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-divine: var(--divine);
+  --color-divine-foreground: var(--divine-foreground);
+  --color-glass: var(--glass);
+
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Deep midnight backdrop */
+  --background: oklch(0.16 0.025 270);
+  --foreground: oklch(0.96 0.01 90);
+
+  --card: oklch(0.21 0.03 270);
+  --card-foreground: oklch(0.96 0.01 90);
+
+  --popover: oklch(0.19 0.028 270);
+  --popover-foreground: oklch(0.96 0.01 90);
+
+  /* Warm divine gold */
+  --primary: oklch(0.84 0.15 82);
+  --primary-foreground: oklch(0.18 0.03 270);
+
+  --secondary: oklch(0.26 0.035 270);
+  --secondary-foreground: oklch(0.96 0.01 90);
+
+  --muted: oklch(0.24 0.03 270);
+  --muted-foreground: oklch(0.72 0.025 80);
+
+  --accent: oklch(0.78 0.12 70);
+  --accent-foreground: oklch(0.18 0.03 270);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.84 0.15 82 / 50%);
+
+  /* Custom divine tokens */
+  --divine: oklch(0.92 0.14 88);
+  --divine-foreground: oklch(0.16 0.025 270);
+  --glass: oklch(1 0 0 / 5%);
+
+  --gradient-divine: linear-gradient(135deg, oklch(0.92 0.14 88) 0%, oklch(0.76 0.13 60) 50%, oklch(0.58 0.13 40) 100%);
+  --gradient-night: radial-gradient(ellipse at top, oklch(0.24 0.05 270) 0%, oklch(0.12 0.02 270) 70%);
+  --gradient-card: linear-gradient(140deg, oklch(1 0 0 / 7%) 0%, oklch(1 0 0 / 2%) 100%);
+  --gradient-glow: radial-gradient(circle at center, oklch(0.84 0.15 82 / 35%) 0%, transparent 70%);
+
+  --shadow-divine: 0 20px 60px -20px oklch(0.84 0.15 82 / 35%), 0 0 80px -20px oklch(0.84 0.15 82 / 25%);
+  --shadow-glass: 0 8px 32px 0 oklch(0 0 0 / 30%), inset 0 1px 0 0 oklch(1 0 0 / 8%);
+  --shadow-elevated: 0 12px 40px -8px oklch(0 0 0 / 50%);
+}
+
+.dark {
+  --background: oklch(0.16 0.025 270);
+  --foreground: oklch(0.96 0.01 90);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--gradient-night);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-glass);
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, oklch(1 0 0 / 12%), oklch(1 0 0 / 0%) 40%, oklch(1 0 0 / 0%) 60%, oklch(1 0 0 / 6%));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .divine-glow {
+    box-shadow: var(--shadow-divine);
+  }
+
+
+  .text-divine {
+    background: var(--gradient-divine);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-divine-gradient {
+    background: var(--gradient-divine);
+  }
+
+  /* Animated grid backdrop */
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(0.84 0.15 82 / 6%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.84 0.15 82 / 6%) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    animation: grid-drift 30s linear infinite;
+  }
+
+  @keyframes grid-drift {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 48px 48px, 48px 48px; }
+  }
+
+  /* Floating light particles */
+  .particles::before,
+  .particles::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, oklch(0.92 0.14 88 / 60%), transparent 50%),
+      radial-gradient(1px 1px at 60% 70%, oklch(0.92 0.14 88 / 80%), transparent 50%),
+      radial-gradient(1.5px 1.5px at 80% 20%, oklch(0.92 0.14 88 / 50%), transparent 50%),
+      radial-gradient(1px 1px at 40% 80%, oklch(0.92 0.14 88 / 70%), transparent 50%),
+      radial-gradient(2px 2px at 90% 60%, oklch(0.92 0.14 88 / 40%), transparent 50%),
+      radial-gradient(1px 1px at 10% 50%, oklch(0.92 0.14 88 / 60%), transparent 50%);
+    background-size: 600px 600px;
+    animation: float-particles 20s ease-in-out infinite;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  .particles::after {
+    animation-duration: 30s;
+    animation-direction: reverse;
+    opacity: 0.4;
+  }
+
+  @keyframes float-particles {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-20px) translateX(10px); }
+  }
+
+  .divine-halo {
+    position: relative;
+  }
+  .divine-halo::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: var(--gradient-glow);
+    z-index: -1;
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+
+  .fade-up {
+    animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Premium press interaction — subtle spring on tap */
+  .press {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .press:active {
+    transform: scale(0.975);
+  }
+
+  /* Text legibility scrim for image overlays */
+  .text-scrim {
+    background: linear-gradient(to top,
+      oklch(0.12 0.02 270 / 92%) 0%,
+      oklch(0.12 0.02 270 / 70%) 40%,
+      oklch(0.12 0.02 270 / 10%) 85%,
+      transparent 100%);
+  }
+}
+
+@layer base {
+  ::selection {
+    background: oklch(0.84 0.15 82 / 30%);
+    color: var(--color-foreground);
+  }
+
+  html, body {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smoother, thinner scrollbars (WebKit) */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 8%);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: oklch(1 0 0 / 14%); }
+
+  /* Slightly tighter heading tracking on large sizes */
+  h1 { letter-spacing: -0.03em; }
+  h2 { letter-spacing: -0.025em; }
+}
+
+/* Sharper token refinements */
+:root {
+  --muted-foreground: oklch(0.78 0.02 80);
+  --border: oklch(1 0 0 / 10%);
+  --shadow-glass: 0 10px 40px -12px oklch(0 0 0 / 45%),
+                  0 2px 8px -2px oklch(0 0 0 / 25%),
+                  inset 0 1px 0 0 oklch(1 0 0 / 8%);
+  --shadow-elevated: 0 20px 50px -12px oklch(0 0 0 / 55%),
+                     0 4px 12px -4px oklch(0 0 0 / 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
