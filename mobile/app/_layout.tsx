@@ -14,6 +14,7 @@ import { useEffect } from "react";
 import * as SplashScreen from "expo-splash-screen";
 import Toast from "react-native-toast-message";
 import { View } from "react-native";
+import { supabase } from "@/lib/supabase/client";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -32,6 +33,14 @@ export default function RootLayout() {
   useEffect(() => {
     if (fontsLoaded) SplashScreen.hideAsync().catch(() => {});
   }, [fontsLoaded]);
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   if (!fontsLoaded) return null;
 

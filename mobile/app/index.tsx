@@ -5,7 +5,6 @@ import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
 import { GridBackground } from "@/components/primitives/GridBackground";
 import { Particles } from "@/components/primitives/Particles";
-import { TextDivine } from "@/components/primitives/TextDivine";
 
 export default function BootCheck() {
   return (
@@ -14,7 +13,10 @@ export default function BootCheck() {
       <Particles />
 
       <FadeUp>
-        <TextDivine style={{ fontSize: 34, fontFamily: "Fraunces_600SemiBold" }}>HeavenMade</TextDivine>
+        <Text className="font-serif text-4xl text-divine">HeavenMade</Text>
+        <Text className="mt-2 font-sans text-xs text-muted-foreground">
+          Scan this from Expo Go — early scaffold preview, real screens coming next.
+        </Text>
       </FadeUp>
 
       <FadeUp delay={80}>
