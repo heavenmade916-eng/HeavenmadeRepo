@@ -2,8 +2,9 @@
 // FaithPlanDef + the user's Supabase-backed progress. See
 // docs/FAITH_PLANS_BRIEF.md section 4 for the screen sequence this implements.
 import { useEffect, useState, type ReactNode } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Slider from "@react-native-community/slider";
+import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { ArrowLeft, BookOpen, Check, Crown, Heart, Sparkles, Target, type LucideIcon } from "lucide-react-native";
 import { AudioButton } from "@/components/app/AudioButton";
@@ -15,6 +16,7 @@ import { GlassCard } from "@/components/primitives/GlassCard";
 import { usePremium } from "@/lib/store";
 import { readKV, writeKV } from "@/lib/kv";
 import { colors } from "@/lib/theme";
+import { parseTailwindGradient } from "@/lib/gradient-colors";
 import {
   canCompleteToday,
   usePlanProgress,
@@ -30,6 +32,21 @@ function milestoneSeenKey(planId: string, day: number) {
   return `hm:plan:${planId}:milestone-seen:${day}`;
 }
 
+function PlanHero({ plan, borderClassName, footer }: { plan: FaithPlanDef; borderClassName: string; footer: string }) {
+  const gradient = parseTailwindGradient(plan.color);
+  return (
+    <View className={`relative mt-6 overflow-hidden rounded-3xl border ${borderClassName}`}>
+      <LinearGradient colors={gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <View className="relative p-7">
+        <Text className="text-4xl">{plan.emoji}</Text>
+        <Text className="mt-3 font-serif text-3xl leading-tight text-foreground">{plan.title}</Text>
+        <Text className="mt-2 font-sans text-sm text-muted-foreground">{plan.tagline}</Text>
+        <Text className="mt-1 font-sans text-xs text-primary">{footer}</Text>
+      </View>
+    </View>
+  );
+}
+
 export function PlanEngine({ plan }: { plan: FaithPlanDef }) {
   const { isPremium } = usePremium();
   const [paywall, setPaywall] = useState(false);
@@ -43,14 +60,7 @@ export function PlanEngine({ plan }: { plan: FaithPlanDef }) {
       <ScrollView className="flex-1 bg-background" contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 40, paddingBottom: 128 }}>
         <Back />
         <FadeUp delay={0}>
-          <View className="relative mt-6 overflow-hidden rounded-3xl border border-primary/30 bg-card p-7">
-            <View className="relative">
-              <Text className="text-4xl">{plan.emoji}</Text>
-              <Text className="mt-3 font-serif text-3xl leading-tight text-foreground">{plan.title}</Text>
-              <Text className="mt-2 font-sans text-sm text-muted-foreground">{plan.tagline}</Text>
-              <Text className="mt-1 font-sans text-xs text-primary">{plan.duration} days · Premium</Text>
-            </View>
-          </View>
+          <PlanHero plan={plan} borderClassName="border-primary/30" footer={`${plan.duration} days · Premium`} />
         </FadeUp>
         <Pressable onPress={() => setPaywall(true)} className="active:scale-[0.99]">
           <DivineGradient style={{ marginTop: 20, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
@@ -123,14 +133,7 @@ function Overview({ plan, onStart, starting }: { plan: FaithPlanDef; onStart: ()
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 40, paddingBottom: 128 }}>
       <Back />
       <FadeUp delay={0}>
-        <View className="relative mt-6 overflow-hidden rounded-3xl border border-border bg-card p-7">
-          <View className="relative">
-            <Text className="text-4xl">{plan.emoji}</Text>
-            <Text className="mt-3 font-serif text-3xl leading-tight text-foreground">{plan.title}</Text>
-            <Text className="mt-2 font-sans text-sm text-muted-foreground">{plan.tagline}</Text>
-            <Text className="mt-1 font-sans text-xs text-primary">{plan.duration} days</Text>
-          </View>
-        </View>
+        <PlanHero plan={plan} borderClassName="border-border" footer={`${plan.duration} days`} />
       </FadeUp>
 
       <FadeUp delay={60}>
