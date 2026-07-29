@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 
-type Dot = { left: string; top: string; size: number; opacity: number };
+type Percent = `${number}%`;
+type Dot = { left: Percent; top: Percent; size: number; opacity: number };
 
 // Ports .particles: 6 soft divine-colored dots that drift slowly, matching
 // the two ::before/::after layers' positions, sizes, and opacities.

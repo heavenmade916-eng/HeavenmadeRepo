@@ -46,7 +46,9 @@ export function writeKV<T>(key: string, value: T) {
 
 export function subscribeKV(listener: Listener) {
   listeners.add(listener);
-  return () => listeners.delete(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 // Used by Delete Account — wipes every hm:* key, both cache and disk.
