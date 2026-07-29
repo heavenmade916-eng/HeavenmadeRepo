@@ -1,0 +1,48 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: "class",
+  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}", "./lib/**/*.{js,jsx,ts,tsx}"],
+  presets: [require("nativewind/preset")],
+  theme: {
+    extend: {
+      colors: {
+        background: "#090d18",
+        foreground: "#f4f2ea",
+        card: "#131826",
+        "card-foreground": "#f4f2ea",
+        popover: "#0f1320",
+        "popover-foreground": "#f4f2ea",
+        primary: "#fbc044",
+        "primary-foreground": "#0c111f",
+        secondary: "#1d2335",
+        "secondary-foreground": "#f4f2ea",
+        muted: "#1a1f2e",
+        "muted-foreground": "#beb6a9",
+        accent: "#e8a95c",
+        "accent-foreground": "#0c111f",
+        destructive: "#f94144",
+        "destructive-foreground": "#f8f8f8",
+        border: "rgba(255,255,255,0.10)",
+        input: "rgba(255,255,255,0.10)",
+        ring: "rgba(251,192,68,0.5)",
+        divine: "#ffdf6d",
+        "divine-foreground": "#090d18",
+        glass: "rgba(255,255,255,0.05)",
+      },
+      fontFamily: {
+        serif: ["Fraunces_500Medium"],
+        sans: ["Inter_400Regular"],
+      },
+      borderRadius: {
+        sm: 12,
+        md: 14,
+        lg: 16,
+        xl: 20,
+        "2xl": 24,
+        "3xl": 28,
+        "4xl": 32,
+      },
+    },
+  },
+  plugins: [],
+};
