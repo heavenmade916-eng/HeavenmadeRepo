@@ -1,11 +1,14 @@
-import { useEffect } from "react";
-import { Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BlurView } from "expo-blur";
 import { Check, Crown, Sparkles, X } from "lucide-react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import type { PurchasesPackage } from "react-native-purchases";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { usePremium } from "@/lib/store";
+import { fetchCurrentOffering } from "@/lib/purchases";
+import { toast } from "@/lib/toast";
 import { colors } from "@/lib/theme";
 
 const benefits = [
@@ -30,19 +33,68 @@ export function PaywallSheet({
   title?: string;
   highlight?: string;
 }) {
-  const { startTrial, subscribe } = usePremium();
+  const { purchase, restore, purchasesAvailable } = usePremium();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const progress = useSharedValue(0);
+
+  const [yearlyPkg, setYearlyPkg] = useState<PurchasesPackage | null>(null);
+  const [monthlyPkg, setMonthlyPkg] = useState<PurchasesPackage | null>(null);
+  const [plan, setPlan] = useState<"monthly" | "yearly">("yearly");
+  const [purchasing, setPurchasing] = useState(false);
+  const [restoring, setRestoring] = useState(false);
 
   useEffect(() => {
     progress.value = withTiming(open ? 1 : 0, { duration: 350 });
   }, [open, progress]);
 
+  useEffect(() => {
+    if (!open || !purchasesAvailable) return;
+    fetchCurrentOffering().then((offering) => {
+      setYearlyPkg(offering?.annual ?? null);
+      setMonthlyPkg(offering?.monthly ?? null);
+    });
+  }, [open, purchasesAvailable]);
+
   const sheetStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: (1 - progress.value) * 40 }],
     opacity: progress.value,
   }));
+
+  async function handleStartTrial() {
+    const pkg = plan === "yearly" ? yearlyPkg : monthlyPkg;
+    if (!pkg) {
+      toast.error("Subscriptions aren't available right now — please try again shortly.");
+      return;
+    }
+    setPurchasing(true);
+    try {
+      await purchase(pkg);
+      onClose();
+    } catch (err) {
+      const userCancelled = (err as { userCancelled?: boolean })?.userCancelled;
+      if (!userCancelled) toast.error("Purchase couldn't be completed. Please try again.");
+    } finally {
+      setPurchasing(false);
+    }
+  }
+
+  async function handleRestore() {
+    setRestoring(true);
+    try {
+      await restore();
+      toast.success("Purchases restored");
+      onClose();
+    } catch {
+      toast.error("Nothing to restore on this account.");
+    } finally {
+      setRestoring(false);
+    }
+  }
+
+  const yearlyPrice = yearlyPkg?.product.priceString ?? "$49.99/year";
+  const yearlyPerMonth = yearlyPkg?.product.pricePerMonthString ?? "$4.16/mo";
+  const monthlyPrice = monthlyPkg?.product.priceString ?? "$9.99/mo";
 
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
@@ -87,45 +139,45 @@ export function PaywallSheet({
                     ))}
                   </View>
 
-                  <View className="mt-6 flex-row items-baseline justify-between rounded-2xl border border-primary/30 bg-primary/5 p-4">
-                    <View>
+                  <View className="mt-6 flex-row gap-2">
+                    <Pressable
+                      onPress={() => setPlan("yearly")}
+                      className={`flex-1 rounded-2xl border p-4 ${plan === "yearly" ? "border-primary bg-primary/10" : "border-primary/30 bg-primary/5"}`}
+                    >
                       <Text className="font-sans text-xs uppercase tracking-wider text-muted-foreground">Yearly</Text>
-                      <Text className="font-serif text-2xl font-bold text-foreground">
-                        $4.16<Text className="font-sans text-sm text-muted-foreground">/mo</Text>
+                      <Text className="mt-1 font-serif text-2xl font-bold text-foreground">
+                        {yearlyPerMonth}
+                        {yearlyPkg && <Text className="font-sans text-sm text-muted-foreground">/mo</Text>}
                       </Text>
-                      <Text className="font-sans text-[11px] text-muted-foreground">Billed annually at $49.99/year</Text>
-                      <Text className="font-sans text-[11px] font-semibold text-primary">Save 58%</Text>
-                    </View>
-                    <View className="items-end opacity-70">
+                      <Text className="mt-0.5 font-sans text-[11px] text-muted-foreground">Billed annually at {yearlyPrice}</Text>
+                      <Text className="mt-1 font-sans text-[11px] font-semibold text-primary">Save 58%</Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={() => setPlan("monthly")}
+                      className={`flex-1 rounded-2xl border p-4 ${plan === "monthly" ? "border-primary bg-primary/10" : "border-border bg-background/40"}`}
+                    >
                       <Text className="font-sans text-xs uppercase tracking-wider text-muted-foreground">Monthly</Text>
-                      <Text className="font-serif text-xl text-foreground">
-                        $9.99<Text className="font-sans text-sm text-muted-foreground">/mo</Text>
-                      </Text>
-                    </View>
+                      <Text className="mt-1 font-serif text-xl text-foreground">{monthlyPrice}</Text>
+                    </Pressable>
                   </View>
 
-                  <Pressable
-                    onPress={() => {
-                      startTrial();
-                      onClose();
-                    }}
-                    className="active:scale-[0.99]"
-                  >
+                  <Pressable onPress={handleStartTrial} disabled={purchasing} className="active:scale-[0.99]" style={{ opacity: purchasing ? 0.7 : 1 }}>
                     <DivineGradient
                       style={{ marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}
                     >
-                      <Sparkles size={16} color={colors.primaryForeground} />
+                      {purchasing ? <ActivityIndicator color={colors.primaryForeground} /> : <Sparkles size={16} color={colors.primaryForeground} />}
                       <Text className="font-sans text-sm font-semibold text-primary-foreground">Start 7-day free trial</Text>
                     </DivineGradient>
                   </Pressable>
+                  <Text className="mt-2 text-center font-sans text-[10px] leading-relaxed text-muted-foreground">
+                    No payment today.{"\n"}Then {plan === "yearly" ? yearlyPrice : monthlyPrice} after your 7-day free trial.{"\n"}Cancel anytime.
+                  </Text>
                   <Pressable
-                    onPress={() => {
-                      subscribe();
-                      onClose();
-                    }}
-                    className="mt-2 items-center rounded-2xl border border-border bg-background/40 py-3 active:scale-[0.99]"
+                    onPress={handleRestore}
+                    disabled={restoring}
+                    className="mt-4 items-center rounded-2xl border border-border bg-background/40 py-3 active:scale-[0.99]"
                   >
-                    <Text className="font-sans text-xs text-muted-foreground">Restore purchase</Text>
+                    <Text className="font-sans text-xs text-muted-foreground">{restoring ? "Restoring…" : "Restore purchase"}</Text>
                   </Pressable>
                   <Text className="mt-3 text-center font-sans text-[10px] text-muted-foreground">
                     Cancel anytime · Auto-renews after trial · Faith-first, never spammed

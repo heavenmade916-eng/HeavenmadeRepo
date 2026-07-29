@@ -4,11 +4,15 @@
 // piece of state that must be real, not local, so plans/coach/audio all gate
 // off the same source of truth.
 import { useEffect, useState, useCallback } from "react";
+import { Linking, Platform } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Crypto from "expo-crypto";
+import type { PurchasesPackage } from "react-native-purchases";
 import { supabase } from "@/lib/supabase/client";
 import { useCurrentUserId } from "@/lib/supabase-user";
 import { readKV, writeKV, subscribeKV, clearAllKV } from "@/lib/kv";
+import { useCustomerInfo, isPurchasesAvailable, hasActiveEntitlement } from "@/lib/purchases";
+import Purchases from "react-native-purchases";
 
 function useStored<T>(key: string, fallback: T): [T, (v: T | ((prev: T) => T)) => void] {
   const [value, setValue] = useState<T>(() => readKV(key, fallback));
@@ -53,9 +57,18 @@ export function usePremium() {
     enabled: !!userId,
   });
 
-  const isPremium =
+  // RevenueCat is the source of truth once a real purchase/restore happens.
+  // The Supabase trial flag stays as a fallback for the pre-store-purchase
+  // trial window and as a mirror so other server-side consumers of
+  // `profiles.is_premium` (until a RevenueCat webhook is wired up) stay
+  // roughly in sync.
+  const { isPremium: revenueCatPremium, customerInfo } = useCustomerInfo();
+
+  const supabasePremium =
     !!profile?.is_premium ||
     (profile?.premium_trial_ends_at ? new Date(profile.premium_trial_ends_at).getTime() > Date.now() : false);
+
+  const isPremium = revenueCatPremium || supabasePremium;
 
   const updateProfile = useMutation({
     mutationFn: async (patch: { is_premium?: boolean; premium_trial_ends_at?: string | null }) => {
@@ -69,14 +82,36 @@ export function usePremium() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["profile", userId] }),
   });
 
+  // Purchasing an eligible product IS what starts its configured free
+  // trial — there's no separate "start trial" call in RevenueCat/StoreKit.
+  const purchase = async (pkg: PurchasesPackage) => {
+    const { customerInfo: info } = await Purchases.purchasePackage(pkg);
+    if (hasActiveEntitlement(info)) updateProfile.mutate({ is_premium: true });
+  };
+
+  const restore = async () => {
+    const info = await Purchases.restorePurchases();
+    if (hasActiveEntitlement(info)) updateProfile.mutate({ is_premium: true });
+  };
+
+  // Apple/Google don't allow an app to cancel a subscription on the user's
+  // behalf — the only compliant action is deep-linking to the platform's own
+  // subscription management screen.
+  const manageSubscription = () => {
+    const url =
+      Platform.OS === "ios"
+        ? "itms-apps://apps.apple.com/account/subscriptions"
+        : "https://play.google.com/store/account/subscriptions";
+    Linking.openURL(url).catch(() => {});
+  };
+
   return {
     isPremium,
-    startTrial: () => {
-      const end = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-      updateProfile.mutate({ premium_trial_ends_at: end.toISOString() });
-    },
-    subscribe: () => updateProfile.mutate({ is_premium: true }),
-    cancel: () => updateProfile.mutate({ is_premium: false, premium_trial_ends_at: null }),
+    purchase,
+    restore,
+    manageSubscription,
+    purchasesAvailable: isPurchasesAvailable(),
+    customerInfo,
     trialEndsAt: profile?.premium_trial_ends_at ?? undefined,
   };
 }

@@ -16,6 +16,8 @@ import Toast from "react-native-toast-message";
 import { View } from "react-native";
 import { supabase } from "@/lib/supabase/client";
 import { hydrateStore } from "@/lib/kv";
+import { configurePurchases, isPurchasesAvailable } from "@/lib/purchases";
+import Purchases from "react-native-purchases";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -43,9 +45,16 @@ export default function RootLayout() {
   }, [ready]);
 
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    supabase.auth.getUser().then(({ data }) => configurePurchases(data.user?.id));
+
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+      // Rebind RevenueCat's app user id whenever the signed-in Supabase user
+      // changes, so purchase/entitlement history stays scoped correctly.
+      if (event === "SIGNED_IN" && session?.user.id && isPurchasesAvailable()) {
+        Purchases.logIn(session.user.id).catch(() => {});
+      }
     });
     return () => data.subscription.unsubscribe();
   }, []);
