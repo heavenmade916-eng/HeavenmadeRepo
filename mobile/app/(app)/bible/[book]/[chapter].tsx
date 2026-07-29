@@ -41,6 +41,7 @@ import { usePremium } from "@/lib/store";
 import { toast } from "@/lib/toast";
 import { colors, highlightSwatch } from "@/lib/theme";
 import { PaywallSheet } from "@/components/app/PaywallSheet";
+import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 
 const HIGHLIGHT_BG: Record<HighlightColor, string> = {
@@ -376,10 +377,12 @@ export default function ReaderPage() {
                           }
                           setNoteFor(null);
                         }}
-                        className="flex-row items-center gap-1 rounded-full bg-primary px-4 py-1.5"
+                        className="overflow-hidden rounded-full"
                       >
-                        <Check size={12} color={colors.primaryForeground} />
-                        <Text className="font-sans text-xs font-medium text-primary-foreground">Save</Text>
+                        <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 16, paddingVertical: 6 }}>
+                          <Check size={12} color={colors.primaryForeground} />
+                          <Text className="font-sans text-xs font-medium text-primary-foreground">Save</Text>
+                        </DivineGradient>
                       </Pressable>
                       {note && (
                         <Pressable
@@ -465,9 +468,11 @@ export default function ReaderPage() {
                     }
                     setChapterNoteOpen(false);
                   }}
-                  className="flex-1 items-center rounded-full bg-primary py-2.5"
+                  className="flex-1 overflow-hidden rounded-full"
                 >
-                  <Text className="font-sans text-sm font-medium text-primary-foreground">Save</Text>
+                  <DivineGradient style={{ alignItems: "center", paddingVertical: 10 }}>
+                    <Text className="font-sans text-sm font-medium text-primary-foreground">Save</Text>
+                  </DivineGradient>
                 </Pressable>
                 {chapterNote && (
                   <Pressable

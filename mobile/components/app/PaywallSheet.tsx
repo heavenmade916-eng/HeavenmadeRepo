@@ -6,10 +6,11 @@ import { Check, Crown, Sparkles, X } from "lucide-react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import type { PurchasesPackage } from "react-native-purchases";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
+import { GlowOrb } from "@/components/primitives/GlowOrb";
 import { usePremium } from "@/lib/store";
 import { fetchCurrentOffering } from "@/lib/purchases";
 import { toast } from "@/lib/toast";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 
 const benefits = [
   "Unlimited AI Christian Coach",
@@ -107,7 +108,10 @@ export function PaywallSheet({
               style={{ maxHeight: height * 0.92 }}
             >
               <ScrollView bounces={false} contentContainerStyle={{ paddingBottom: Math.max(24, insets.bottom) }}>
-                <View className="relative p-6 pt-7">
+                <View className="relative p-6 pt-7" style={{ overflow: "hidden" }}>
+                  <GlowOrb size={224} opacity={0.25} style={{ position: "absolute", right: -64, top: -64 }} />
+                  <GlowOrb size={160} opacity={0.2} style={{ position: "absolute", left: -40, bottom: 0 }} />
+
                   <Pressable
                     onPress={onClose}
                     className="absolute right-4 top-4 z-10 h-11 w-11 items-center justify-center rounded-full bg-background/60 active:scale-90"
@@ -131,9 +135,9 @@ export function PaywallSheet({
                   <View className="mt-5 gap-2">
                     {benefits.map((b) => (
                       <View key={b} className="flex-row items-start gap-2.5">
-                        <View className="mt-0.5 h-5 w-5 items-center justify-center rounded-full bg-primary">
+                        <DivineGradient style={{ marginTop: 2, height: 20, width: 20, borderRadius: 999, alignItems: "center", justifyContent: "center" }}>
                           <Check size={12} color={colors.primaryForeground} strokeWidth={3} />
-                        </View>
+                        </DivineGradient>
                         <Text className="flex-1 font-sans text-sm leading-snug text-foreground">{b}</Text>
                       </View>
                     ))}
@@ -163,7 +167,7 @@ export function PaywallSheet({
 
                   <Pressable onPress={handleStartTrial} disabled={purchasing} className="active:scale-[0.99]" style={{ opacity: purchasing ? 0.7 : 1 }}>
                     <DivineGradient
-                      style={{ marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}
+                      style={[{ marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}
                     >
                       {purchasing ? <ActivityIndicator color={colors.primaryForeground} /> : <Sparkles size={16} color={colors.primaryForeground} />}
                       <Text className="font-sans text-sm font-semibold text-primary-foreground">Start 7-day free trial</Text>

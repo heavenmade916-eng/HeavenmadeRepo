@@ -50,7 +50,10 @@ export function BottomNav() {
                       />
                     ) : null}
                     {active && (
-                      <View className="absolute -top-2 h-1 w-1 rounded-full bg-primary" />
+                      <View
+                        className="absolute -top-2 h-1 w-1 rounded-full bg-primary"
+                        style={{ shadowColor: colors.primary, shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.9, shadowRadius: 4, elevation: 3 }}
+                      />
                     )}
                     <Icon
                       size={19}

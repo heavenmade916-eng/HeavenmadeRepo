@@ -27,6 +27,7 @@ import { PaywallSheet } from "@/components/app/PaywallSheet";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
+import { GlowOrb } from "@/components/primitives/GlowOrb";
 import { colors } from "@/lib/theme";
 import { parseTailwindGradient } from "@/lib/gradient-colors";
 
@@ -128,8 +129,14 @@ export default function Home() {
       <FadeUp delay={180}>
         <Pressable
           onPress={() => router.push({ pathname: "/feelings", params: { emergency: "1" } })}
-          className="mt-5 flex-row items-center gap-4 rounded-2xl border border-primary/40 bg-primary/10 p-4 active:scale-[0.99]"
+          className="mt-5 flex-row items-center gap-4 overflow-hidden rounded-2xl border border-primary/40 p-4 active:scale-[0.99]"
         >
+          <LinearGradient
+            colors={["rgba(251,192,68,0.2)", "rgba(251,192,68,0.1)", "rgba(251,192,68,0)"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={StyleSheet.absoluteFill}
+          />
           <DivineGradient style={{ ...shadows.divine, width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center" }}>
             <Zap size={20} color={colors.primaryForeground} />
           </DivineGradient>
@@ -165,6 +172,7 @@ export default function Home() {
         <FadeUp delay={0}>
           <Pressable onPress={() => setPaywall(true)} className="mt-6 active:scale-[0.99]">
             <GlassCard style={{ padding: 20 }}>
+              <GlowOrb size={160} opacity={0.25} style={{ position: "absolute", right: -40, top: -40 }} />
               <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 }}>
                 <Crown size={12} color={colors.primaryForeground} />
                 <Text className="font-sans text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">Try HeavenMade+</Text>
@@ -189,6 +197,7 @@ export default function Home() {
               <Link key={p.id} href={{ pathname: "/plans/[planId]", params: { planId: p.id } }} asChild>
                 <Pressable className="w-56 shrink-0 overflow-hidden rounded-3xl border border-border active:scale-[0.98]">
                   <LinearGradient colors={gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+                  <GlowOrb size={96} opacity={0.2} style={{ position: "absolute", right: -24, top: -24 }} />
                   <View className="p-5">
                     <Text className="text-3xl">{p.emoji}</Text>
                     <Text className="mt-3 font-serif text-base leading-tight text-foreground">{p.title}</Text>

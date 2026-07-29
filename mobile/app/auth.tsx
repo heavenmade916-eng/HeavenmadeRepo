@@ -19,7 +19,7 @@ import { makeRedirectUri } from "expo-auth-session";
 
 import { supabase } from "@/lib/supabase/client";
 import { toast } from "@/lib/toast";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { DivineHalo } from "@/components/primitives/DivineHalo";
 import { FadeUp } from "@/components/primitives/FadeUp";
@@ -160,15 +160,18 @@ export default function AuthScreen() {
               />
               <Pressable onPress={handleEmail} disabled={loading || !email || !password} className="active:scale-[0.98]">
                 <DivineGradient
-                  style={{
-                    borderRadius: 12,
-                    paddingVertical: 12,
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 8,
-                    opacity: loading || !email || !password ? 0.6 : 1,
-                  }}
+                  style={[
+                    {
+                      borderRadius: 12,
+                      paddingVertical: 12,
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 8,
+                      opacity: loading || !email || !password ? 0.6 : 1,
+                    },
+                    shadows.divine,
+                  ]}
                 >
                   {loading && <ActivityIndicator size="small" color={colors.primaryForeground} />}
                   <Text className="font-sans text-sm font-semibold text-primary-foreground">

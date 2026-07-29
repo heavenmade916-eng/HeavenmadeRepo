@@ -10,7 +10,8 @@ import { router } from "expo-router";
 import { AlertTriangle, Check, X } from "lucide-react-native";
 import { supabase } from "@/lib/supabase/client";
 import { clearAllLocalData } from "@/lib/store";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
+import { DivineGradient } from "@/components/primitives/DivineGradient";
 
 type Step = "reason" | "context" | "confirm";
 
@@ -215,10 +216,12 @@ function ReasonScreen({
       <Pressable
         onPress={onContinue}
         disabled={!reasonId}
-        className="mt-6 flex-row items-center justify-center rounded-2xl bg-primary py-4 active:scale-[0.99]"
+        className="mt-6 active:scale-[0.99]"
         style={{ opacity: reasonId ? 1 : 0.4 }}
       >
-        <Text className="font-sans text-sm font-semibold text-primary-foreground">Continue</Text>
+        <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <Text className="font-sans text-sm font-semibold text-primary-foreground">Continue</Text>
+        </DivineGradient>
       </Pressable>
       <Pressable onPress={onSkip} className="mt-3 items-center py-1">
         <Text className="font-sans text-xs text-muted-foreground">Skip and continue deleting my account</Text>
@@ -271,11 +274,10 @@ function ContextScreen({
           <Text className="font-sans text-sm font-medium text-foreground">{secondary.label}</Text>
         </Pressable>
       )}
-      <Pressable
-        onPress={onContinue}
-        className="mt-3 flex-row items-center justify-center rounded-2xl bg-primary py-4 active:scale-[0.99]"
-      >
-        <Text className="font-sans text-sm font-semibold text-primary-foreground">Continue</Text>
+      <Pressable onPress={onContinue} className="mt-3 active:scale-[0.99]">
+        <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <Text className="font-sans text-sm font-semibold text-primary-foreground">Continue</Text>
+        </DivineGradient>
       </Pressable>
     </View>
   );

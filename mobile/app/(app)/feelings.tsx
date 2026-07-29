@@ -8,10 +8,11 @@ import { feelings } from "@/lib/app-data";
 import { moodVariants } from "@/lib/content";
 import { useMoodReload, usePremium, useSavedVerses, useStats } from "@/lib/store";
 import { toast } from "@/lib/toast";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { parseTailwindGradient } from "@/lib/gradient-colors";
 import { AudioButton } from "@/components/app/AudioButton";
 import { PaywallSheet } from "@/components/app/PaywallSheet";
+import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
 
@@ -134,10 +135,10 @@ function Result({ mood, onBack }: { mood: string; onBack: () => void }) {
 
       <FadeUp delay={60}>
         <GlassCard style={{ marginTop: 24, padding: 24 }}>
-          <View className="flex-row items-center gap-1.5 self-start rounded-full bg-primary px-3 py-1">
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 }}>
             <BookOpen size={12} color={colors.primaryForeground} />
             <Text className="font-sans text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">Scripture</Text>
-          </View>
+          </DivineGradient>
           <Text className="mt-4 font-serif text-xl leading-snug text-foreground">"{r.verse}"</Text>
           <Text className="mt-3 font-sans text-sm text-primary">{r.reference}</Text>
           <View className="mt-4 flex-row flex-wrap gap-2">
@@ -192,9 +193,11 @@ function Result({ mood, onBack }: { mood: string; onBack: () => void }) {
       </FadeUp>
 
       <Link href="/coach" asChild>
-        <Pressable className="mt-3 flex-row items-center justify-center gap-2 rounded-2xl bg-primary py-4 active:scale-[0.99]">
-          <MessageCircle size={16} color={colors.primaryForeground} />
-          <Text className="font-sans font-semibold text-primary-foreground">Talk to AI Coach</Text>
+        <Pressable className="mt-3 active:scale-[0.99]">
+          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+            <MessageCircle size={16} color={colors.primaryForeground} />
+            <Text className="font-sans font-semibold text-primary-foreground">Talk to AI Coach</Text>
+          </DivineGradient>
         </Pressable>
       </Link>
 

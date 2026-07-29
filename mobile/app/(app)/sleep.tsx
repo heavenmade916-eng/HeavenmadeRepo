@@ -3,10 +3,11 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { Moon, RefreshCw, Sparkles, Crown, Lock, Wand2 } from "lucide-react-native";
 import { usePremium } from "@/lib/store";
 import { readKV, writeKV } from "@/lib/kv";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
+import { GlowOrb } from "@/components/primitives/GlowOrb";
 import { AudioButton } from "@/components/app/AudioButton";
 import { PaywallSheet } from "@/components/app/PaywallSheet";
 
@@ -111,10 +112,11 @@ export default function SleepPage() {
 
       <FadeUp delay={60}>
         <GlassCard style={{ marginTop: 24, padding: 24 }}>
-          <View className="flex-row items-center gap-1.5 self-start rounded-full bg-primary px-3 py-1">
+          <GlowOrb size={160} opacity={0.2} style={{ position: "absolute", right: -40, bottom: -40 }} />
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 }}>
             <Sparkles size={12} color={colors.primaryForeground} />
             <Text className="font-sans text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">Daily Sleep Verse</Text>
-          </View>
+          </DivineGradient>
           <Text className="mt-4 font-serif text-xl leading-snug text-foreground">"{verse.text}"</Text>
           <Text className="mt-2 font-sans text-xs text-primary">{verse.reference}</Text>
           <View className="mt-4 flex-row flex-wrap gap-2">
@@ -133,6 +135,7 @@ export default function SleepPage() {
 
       <FadeUp delay={120}>
         <GlassCard style={{ marginTop: 16, padding: 24 }}>
+          <GlowOrb size={160} opacity={0.2} style={{ position: "absolute", left: -40, top: -40 }} />
           <View className="flex-row items-center gap-1.5 self-start rounded-full bg-primary/15 px-3 py-1">
             <Wand2 size={12} color={colors.primary} />
             <Text className="font-sans text-[10px] font-semibold uppercase tracking-wider text-primary">Daily Sleep Prayer</Text>
@@ -147,22 +150,24 @@ export default function SleepPage() {
             <Pressable
               onPress={generatePrayer}
               disabled={generating}
-              className="flex-row items-center gap-1.5 rounded-full bg-primary px-4 py-2 active:scale-95"
+              className="active:scale-95"
               style={{ opacity: generating ? 0.6 : 1 }}
             >
-              {generating ? (
-                <Text className="font-sans text-xs font-semibold text-primary-foreground">Crafting…</Text>
-              ) : !isPremium && prayerCount >= 3 ? (
-                <>
-                  <Lock size={14} color={colors.primaryForeground} />
-                  <Text className="font-sans text-xs font-semibold text-primary-foreground">Unlock unlimited</Text>
-                </>
-              ) : (
-                <>
-                  <Wand2 size={14} color={colors.primaryForeground} />
-                  <Text className="font-sans text-xs font-semibold text-primary-foreground">{prayer ? "New prayer" : "Generate prayer"}</Text>
-                </>
-              )}
+              <DivineGradient style={[{ flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 8 }, shadows.divine]}>
+                {generating ? (
+                  <Text className="font-sans text-xs font-semibold text-primary-foreground">Crafting…</Text>
+                ) : !isPremium && prayerCount >= 3 ? (
+                  <>
+                    <Lock size={14} color={colors.primaryForeground} />
+                    <Text className="font-sans text-xs font-semibold text-primary-foreground">Unlock unlimited</Text>
+                  </>
+                ) : (
+                  <>
+                    <Wand2 size={14} color={colors.primaryForeground} />
+                    <Text className="font-sans text-xs font-semibold text-primary-foreground">{prayer ? "New prayer" : "Generate prayer"}</Text>
+                  </>
+                )}
+              </DivineGradient>
             </Pressable>
             {prayer && <AudioButton text={prayer} reference="Sleep prayer" label="Listen" />}
           </View>

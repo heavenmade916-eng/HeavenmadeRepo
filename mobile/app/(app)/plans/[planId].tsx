@@ -5,7 +5,7 @@ import { ArrowLeft, Check, Sparkles, BookOpen, Heart, Target, Crown, type Lucide
 import { LinearGradient } from "expo-linear-gradient";
 import { faithPlansFull, type FaithPlan } from "@/lib/content";
 import { usePlanProgress, usePremium, useStats } from "@/lib/store";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { parseTailwindGradient } from "@/lib/gradient-colors";
 import { planEngineRegistry } from "@/lib/plans/registry";
 import { PlanEngine } from "@/lib/plans/PlanEngine";
@@ -13,6 +13,7 @@ import { PaywallSheet } from "@/components/app/PaywallSheet";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
+import { GlowOrb } from "@/components/primitives/GlowOrb";
 
 export default function PlanDetail() {
   const { planId } = useLocalSearchParams<{ planId: string }>();
@@ -52,6 +53,7 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
         <FadeUp delay={0}>
           <View className="relative mt-6 overflow-hidden rounded-3xl border border-primary/30 p-7">
             <LinearGradient colors={gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+            <GlowOrb size={160} opacity={0.25} style={{ position: "absolute", right: -48, top: -48 }} />
             <View className="relative">
               <Text className="text-4xl">{plan.emoji}</Text>
               <Text className="mt-3 font-serif text-3xl leading-tight text-foreground">{plan.title}</Text>
@@ -61,7 +63,7 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
           </View>
         </FadeUp>
         <Pressable onPress={() => setPaywall(true)} className="mt-5 active:scale-[0.99]">
-          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
+          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
             <Crown size={16} color={colors.primaryForeground} />
             <Text className="font-sans font-semibold text-primary-foreground">Unlock this plan</Text>
           </DivineGradient>
@@ -88,6 +90,7 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
       <FadeUp delay={0}>
         <View className="relative mt-6 overflow-hidden rounded-3xl border border-border p-6">
           <LinearGradient colors={gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+          <GlowOrb size={160} opacity={0.25} style={{ position: "absolute", right: -40, top: -40 }} />
           <View className="relative flex-row items-center gap-3">
             <Text className="text-3xl">{plan.emoji}</Text>
             <View className="flex-1">
@@ -100,7 +103,7 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
 
       {!prog && (
         <Pressable onPress={() => start(plan.id)} className="mt-4 active:scale-[0.99]">
-          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }}>
+          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }, shadows.divine]}>
             <Sparkles size={16} color={colors.primaryForeground} />
             <Text className="font-sans text-sm font-semibold text-primary-foreground">Start day 1</Text>
           </DivineGradient>
@@ -113,19 +116,21 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
             const completed = prog?.completedDays.includes(d.day) ?? false;
             const active = d.day === activeDay;
             return (
-              <Pressable
-                key={d.day}
-                onPress={() => setActiveDay(d.day)}
-                style={{ width: 48, height: 48 }}
-                className={`items-center justify-center rounded-2xl border ${
-                  active ? "border-primary bg-primary" : completed ? "border-primary/40 bg-primary/10" : "border-border bg-background/40"
-                }`}
-              >
-                <Text className={`font-sans text-[9px] uppercase tracking-wider ${active ? "text-primary-foreground" : "text-muted-foreground"}`} style={{ opacity: 0.7 }}>
-                  Day
-                </Text>
-                <Text className={`font-sans text-xs font-semibold ${active ? "text-primary-foreground" : completed ? "text-primary" : "text-muted-foreground"}`}>{d.day}</Text>
-              </Pressable>
+              <View key={d.day} style={[{ borderRadius: 16 }, active ? shadows.divine : undefined]}>
+                <Pressable
+                  onPress={() => setActiveDay(d.day)}
+                  style={{ width: 48, height: 48, overflow: "hidden" }}
+                  className={`items-center justify-center rounded-2xl border ${
+                    active ? "border-primary" : completed ? "border-primary/40 bg-primary/10" : "border-border bg-background/40"
+                  }`}
+                >
+                  {active && <DivineGradient style={StyleSheet.absoluteFill} />}
+                  <Text className={`font-sans text-[9px] uppercase tracking-wider ${active ? "text-primary-foreground" : "text-muted-foreground"}`} style={{ opacity: 0.7 }}>
+                    Day
+                  </Text>
+                  <Text className={`font-sans text-xs font-semibold ${active ? "text-primary-foreground" : completed ? "text-primary" : "text-muted-foreground"}`}>{d.day}</Text>
+                </Pressable>
+              </View>
             );
           })}
         </ScrollView>
@@ -162,7 +167,7 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
             <Text className="font-sans text-sm font-semibold text-primary">Day complete</Text>
           </View>
         ) : (
-          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
+          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
             <Check size={16} color={colors.primaryForeground} />
             <Text className="font-sans text-sm font-semibold text-primary-foreground">Mark day complete</Text>
           </DivineGradient>

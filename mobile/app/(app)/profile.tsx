@@ -5,11 +5,12 @@ import { Flame, Crown, Bookmark, NotebookPen, Image as ImageIcon, LogOut, Settin
 import { supabase } from "@/lib/supabase/client";
 import { useJournal, usePremium, useSavedVerses, useStats, useStreak } from "@/lib/store";
 import { streakAchievements } from "@/lib/content";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { DivineHalo } from "@/components/primitives/DivineHalo";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
+import { GlowOrb } from "@/components/primitives/GlowOrb";
 
 export default function Profile() {
   const [email, setEmail] = useState("");
@@ -42,16 +43,17 @@ export default function Profile() {
           <Text className="mt-4 font-sans text-2xl text-foreground">{displayEmail.split("@")[0]}</Text>
           <Text className="mt-1 font-sans text-xs text-muted-foreground">{displayEmail}</Text>
           {isPremium && (
-            <View className="mt-3 flex-row items-center gap-1 rounded-full bg-primary px-3 py-1">
+            <DivineGradient style={{ marginTop: 12, flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 }}>
               <Crown size={12} color={colors.primaryForeground} />
               <Text className="font-sans text-[10px] font-bold uppercase tracking-wider text-primary-foreground">HeavenMade+ Member</Text>
-            </View>
+            </DivineGradient>
           )}
         </View>
       </FadeUp>
 
       <FadeUp delay={40}>
         <GlassCard style={{ marginTop: 24, padding: 20 }}>
+          <GlowOrb size={160} color="amber" opacity={0.2} style={{ position: "absolute", right: -40, top: -40 }} />
           <View className="flex-row items-center justify-between">
             <View>
               <Text className="font-sans text-[10px] uppercase tracking-wider text-muted-foreground">Current streak</Text>
@@ -61,7 +63,7 @@ export default function Profile() {
               </Text>
               <Text className="mt-1 font-sans text-xs text-primary">Best: {best} days</Text>
             </View>
-            <DivineGradient style={{ width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center" }}>
+            <DivineGradient style={[{ width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center" }, shadows.divine]}>
               <Flame size={28} color={colors.primaryForeground} fill={colors.primaryForeground} />
             </DivineGradient>
           </View>
@@ -84,16 +86,17 @@ export default function Profile() {
           <Link href="/premium" asChild>
             <Pressable className="mt-6 active:scale-[0.99]">
               <GlassCard style={{ padding: 20 }}>
-                <View className="flex-row items-center gap-1.5 self-start rounded-full bg-primary px-3 py-1">
+                <GlowOrb size={160} opacity={0.3} style={{ position: "absolute", right: -40, top: -40 }} />
+                <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 }}>
                   <Crown size={12} color={colors.primaryForeground} />
                   <Text className="font-sans text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">HeavenMade+</Text>
-                </View>
+                </DivineGradient>
                 <Text className="mt-3 font-serif text-xl text-foreground">Unlock the full journey</Text>
                 <Text className="mt-1 font-sans text-xs text-muted-foreground">Unlimited AI coach · 10 mood reloads · 9 faith plans · Voice prayers · Wallpapers</Text>
-                <View className="mt-4 flex-row items-center justify-center gap-2 rounded-2xl bg-primary py-3">
+                <DivineGradient style={[{ marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }, shadows.divine]}>
                   <Sparkles size={16} color={colors.primaryForeground} />
                   <Text className="font-sans text-sm font-semibold text-primary-foreground">Start 7-day free trial</Text>
-                </View>
+                </DivineGradient>
               </GlassCard>
             </Pressable>
           </Link>

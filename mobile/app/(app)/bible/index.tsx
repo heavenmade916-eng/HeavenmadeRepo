@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Link, router } from "expo-router";
 import { Search, Bookmark, StickyNote, BookOpen, X, Trash2, ChevronRight, ArrowRight, type LucideIcon } from "lucide-react-native";
 import {
@@ -13,6 +13,7 @@ import {
   type BibleBookIndex,
   type BibleBook,
 } from "@/lib/bible";
+import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
 import { colors } from "@/lib/theme";
@@ -40,7 +41,8 @@ export default function BiblePage() {
       {pos && tab === "read" && !q && (
         <FadeUp delay={40}>
           <Link href={{ pathname: "/bible/[book]/[chapter]", params: { book: pos.slug, chapter: String(pos.chapter) } }} asChild>
-            <Pressable className="mt-5 flex-row items-center justify-between rounded-2xl border border-primary/30 bg-primary/10 p-4 active:scale-[0.99]">
+            <Pressable className="mt-5 flex-row items-center justify-between overflow-hidden rounded-2xl border border-primary/30 p-4 active:scale-[0.99]">
+              <DivineGradient style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, opacity: 0.1 }} />
               <View className="min-w-0 flex-1">
                 <Text className="font-sans text-[10px] uppercase tracking-wider text-primary">Continue reading</Text>
                 <Text numberOfLines={1} className="mt-0.5 font-serif text-lg text-foreground">
@@ -99,10 +101,11 @@ function Tab3({ icon: Icon, label, active, onPress }: { icon: LucideIcon; label:
   return (
     <Pressable
       onPress={onPress}
-      className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-xl border py-2.5 ${
-        active ? "border-primary bg-primary" : "border-border bg-background/30"
+      className={`flex-1 flex-row items-center justify-center gap-1.5 overflow-hidden rounded-xl border py-2.5 ${
+        active ? "border-primary" : "border-border bg-background/30"
       }`}
     >
+      {active && <DivineGradient style={StyleSheet.absoluteFill} />}
       <Icon size={14} color={active ? colors.primaryForeground : colors.mutedForeground} />
       <Text className={`font-sans text-xs font-medium ${active ? "text-primary-foreground" : "text-muted-foreground"}`}>{label}</Text>
     </Pressable>
@@ -321,9 +324,11 @@ function NotesTab() {
                       upsert(n.book, n.chapter, n.verse, draft);
                       setEditing(null);
                     }}
-                    className="rounded-full bg-primary px-4 py-1.5"
+                    className="overflow-hidden rounded-full"
                   >
-                    <Text className="font-sans text-xs font-medium text-primary-foreground">Save</Text>
+                    <DivineGradient style={{ paddingHorizontal: 16, paddingVertical: 6 }}>
+                      <Text className="font-sans text-xs font-medium text-primary-foreground">Save</Text>
+                    </DivineGradient>
                   </Pressable>
                   <Pressable onPress={() => setEditing(null)} className="rounded-full border border-border px-4 py-1.5">
                     <Text className="font-sans text-xs text-foreground">Cancel</Text>

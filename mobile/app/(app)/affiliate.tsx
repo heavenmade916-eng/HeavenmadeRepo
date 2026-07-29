@@ -3,10 +3,11 @@ import { Pressable, ScrollView, Share, Text, View } from "react-native";
 import { router } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 import { Users, Share2, Crown, DollarSign, Copy, Check, ChevronDown, ArrowLeft, Sparkles, Wallet, MousePointerClick, UserCheck, Clock, type LucideIcon } from "lucide-react-native";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
+import { GlowOrb } from "@/components/primitives/GlowOrb";
 import { TextDivine } from "@/components/primitives/TextDivine";
 
 // Mock data — wire to Supabase / RevenueCat later.
@@ -58,10 +59,12 @@ export default function Affiliate() {
 
       <FadeUp delay={0}>
         <GlassCard style={{ padding: 24 }}>
-          <View className="flex-row items-center gap-1.5 self-start rounded-full bg-primary px-3 py-1">
+          <GlowOrb size={224} opacity={0.3} style={{ position: "absolute", right: -64, top: -64 }} />
+          <GlowOrb size={160} opacity={0.2} style={{ position: "absolute", left: -40, bottom: 0 }} />
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 }}>
             <Users size={12} color={colors.primaryForeground} />
             <Text className="font-sans text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">Affiliate</Text>
-          </View>
+          </DivineGradient>
           <Text className="mt-4 font-serif text-3xl leading-tight text-foreground">Become a HeavenMade Affiliate</Text>
           <Text className="mt-2 font-sans text-sm text-muted-foreground">Help spread God's Word while earning rewards for every new Premium member you refer.</Text>
 
@@ -72,7 +75,7 @@ export default function Affiliate() {
             </View>
           ) : (
             <Pressable onPress={() => setIsAffiliate(true)} className="mt-5 active:scale-[0.99]">
-              <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14 }}>
+              <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14 }, shadows.divine]}>
                 <Sparkles size={16} color={colors.primaryForeground} />
                 <Text className="font-sans text-sm font-semibold text-primary-foreground">Join Affiliate Program</Text>
               </DivineGradient>
@@ -92,6 +95,7 @@ export default function Affiliate() {
 
       <FadeUp delay={120}>
         <GlassCard style={{ marginTop: 24, padding: 24, alignItems: "center" }}>
+          <GlowOrb size={160} opacity={0.25} style={{ position: "absolute", right: -40, top: -40 }} />
           <Text className="font-sans text-[10px] uppercase tracking-wider text-muted-foreground">Commission</Text>
           <TextDivine style={{ marginTop: 4, fontSize: 56, lineHeight: 60 }}>40%</TextDivine>
           <Text className="mt-3 font-sans text-sm text-foreground/90">First Premium purchase only</Text>
@@ -120,7 +124,7 @@ export default function Affiliate() {
               )}
             </Pressable>
             <Pressable onPress={shareLink} className="flex-1 active:scale-[0.99]">
-              <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }}>
+              <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }, shadows.divine]}>
                 <Share2 size={16} color={colors.primaryForeground} />
                 <Text className="font-sans text-sm font-semibold text-primary-foreground">Share Link</Text>
               </DivineGradient>
@@ -152,7 +156,7 @@ export default function Affiliate() {
             </View>
           </View>
           <Pressable disabled={!canWithdraw} className="mt-4 active:scale-[0.99]" style={{ opacity: canWithdraw ? 1 : 0.4 }}>
-            <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14 }}>
+            <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14 }, shadows.divine]}>
               <Wallet size={16} color={colors.primaryForeground} />
               <Text className="font-sans text-sm font-semibold text-primary-foreground">Request Withdrawal</Text>
             </DivineGradient>

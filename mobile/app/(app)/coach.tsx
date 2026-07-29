@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Link } from "expo-router";
 import { Send, Sparkles, MessageCircle, Crown, Lock } from "lucide-react-native";
@@ -8,6 +8,7 @@ import { useCoachLimit } from "@/lib/store";
 import { readKV, writeKV } from "@/lib/kv";
 import { colors } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
+import { DivineHalo } from "@/components/primitives/DivineHalo";
 import { PaywallSheet } from "@/components/app/PaywallSheet";
 
 type Msg = { role: "user" | "coach"; text: string };
@@ -52,9 +53,11 @@ export default function CoachPage() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1 bg-background" style={{ paddingTop: 40, paddingHorizontal: 20 }}>
       <View className="flex-row items-center gap-3 pb-3">
-        <DivineGradient style={{ width: 44, height: 44, borderRadius: 16, alignItems: "center", justifyContent: "center" }}>
-          <MessageCircle size={20} color={colors.primaryForeground} />
-        </DivineGradient>
+        <DivineHalo>
+          <DivineGradient style={{ width: 44, height: 44, borderRadius: 16, alignItems: "center", justifyContent: "center" }}>
+            <MessageCircle size={20} color={colors.primaryForeground} />
+          </DivineGradient>
+        </DivineHalo>
         <View className="min-w-0 flex-1">
           <Text numberOfLines={1} className="font-sans text-lg text-foreground">AI Christian Coach</Text>
           <View className="mt-1 flex-row items-center gap-1">
@@ -92,12 +95,17 @@ export default function CoachPage() {
                 <Sparkles size={14} color={colors.primaryForeground} />
               </DivineGradient>
             )}
-            <View
-              style={{ maxWidth: "82%" }}
-              className={m.role === "user" ? "rounded-2xl rounded-br-md bg-primary px-4 py-2.5" : "rounded-2xl rounded-bl-md border border-border bg-card/60 px-4 py-3"}
-            >
-              <Text className={m.role === "user" ? "font-sans text-sm text-primary-foreground" : "font-sans text-[15px] leading-relaxed text-foreground"}>{m.text}</Text>
-            </View>
+            {m.role === "user" ? (
+              <View style={{ maxWidth: "82%" }} className="overflow-hidden rounded-2xl rounded-br-md">
+                <DivineGradient style={{ paddingHorizontal: 16, paddingVertical: 10 }}>
+                  <Text className="font-sans text-sm text-primary-foreground">{m.text}</Text>
+                </DivineGradient>
+              </View>
+            ) : (
+              <View style={{ maxWidth: "82%" }} className="rounded-2xl rounded-bl-md border border-border bg-card/60 px-4 py-3">
+                <Text className="font-sans text-[15px] leading-relaxed text-foreground">{m.text}</Text>
+              </View>
+            )}
           </View>
         ))}
         {typing && (
@@ -128,10 +136,12 @@ export default function CoachPage() {
           <Pressable
             onPress={send}
             disabled={!input.trim()}
-            className="h-11 w-11 items-center justify-center rounded-xl bg-primary active:scale-95"
+            className="overflow-hidden rounded-xl active:scale-95"
             style={{ opacity: input.trim() ? 1 : 0.4 }}
           >
-            <Send size={16} color={colors.primaryForeground} />
+            <DivineGradient style={{ height: 44, width: 44, alignItems: "center", justifyContent: "center" }}>
+              <Send size={16} color={colors.primaryForeground} />
+            </DivineGradient>
           </Pressable>
         </View>
       </View>

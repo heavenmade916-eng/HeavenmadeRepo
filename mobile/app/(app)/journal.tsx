@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { ArrowLeft, NotebookPen, Check, Trash2, Plus, Sparkles, Crown } from "lucide-react-native";
 import { useJournal, usePremium } from "@/lib/store";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
@@ -38,7 +38,7 @@ export default function JournalPage() {
 
       <FadeUp delay={0}>
         <View className="mt-6 flex-row items-start gap-3">
-          <DivineGradient style={{ width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center" }}>
+          <DivineGradient style={[{ width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center" }, shadows.divine]}>
             <NotebookPen size={20} color={colors.primaryForeground} />
           </DivineGradient>
           <View>
@@ -75,11 +75,13 @@ export default function JournalPage() {
             <Pressable
               onPress={submit}
               disabled={!text.trim()}
-              className="flex-row items-center gap-1.5 rounded-xl bg-primary px-4 py-2 active:scale-95"
+              className="overflow-hidden rounded-xl active:scale-95"
               style={{ opacity: text.trim() ? 1 : 0.5 }}
             >
-              <Plus size={14} color={colors.primaryForeground} />
-              <Text className="font-sans text-xs font-semibold text-primary-foreground">Save prayer</Text>
+              <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 16, paddingVertical: 8 }}>
+                <Plus size={14} color={colors.primaryForeground} />
+                <Text className="font-sans text-xs font-semibold text-primary-foreground">Save prayer</Text>
+              </DivineGradient>
             </Pressable>
           </View>
         </GlassCard>
@@ -122,12 +124,19 @@ export default function JournalPage() {
               </Text>
               <Pressable
                 onPress={() => toggleAnswered(e.id)}
-                className={`flex-row items-center gap-1.5 rounded-full px-3 py-1 ${e.answered ? "bg-primary" : "border border-border"}`}
+                className={`flex-row items-center gap-1.5 overflow-hidden rounded-full ${e.answered ? "" : "border border-border px-3 py-1"}`}
               >
-                <Check size={12} color={e.answered ? colors.primaryForeground : colors.mutedForeground} />
-                <Text className={`font-sans text-[11px] font-medium ${e.answered ? "text-primary-foreground" : "text-muted-foreground"}`}>
-                  {e.answered ? "Answered" : "Mark answered"}
-                </Text>
+                {e.answered ? (
+                  <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 4 }}>
+                    <Check size={12} color={colors.primaryForeground} />
+                    <Text className="font-sans text-[11px] font-medium text-primary-foreground">Answered</Text>
+                  </DivineGradient>
+                ) : (
+                  <>
+                    <Check size={12} color={colors.mutedForeground} />
+                    <Text className="font-sans text-[11px] font-medium text-muted-foreground">Mark answered</Text>
+                  </>
+                )}
               </Pressable>
             </View>
           </GlassCard>

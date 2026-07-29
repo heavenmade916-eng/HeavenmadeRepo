@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { captureRef } from "react-native-view-shot";
@@ -7,7 +7,7 @@ import { ArrowLeft, Download, Crown, Shuffle, Sparkles } from "lucide-react-nati
 import { wallpaperTemplates, moodVariants } from "@/lib/content";
 import { usePremium } from "@/lib/store";
 import { toast } from "@/lib/toast";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { PaywallSheet } from "@/components/app/PaywallSheet";
@@ -84,7 +84,7 @@ export default function WallpapersPage() {
 
       <FadeUp delay={0}>
         <View className="mt-6 flex-row items-start gap-3">
-          <DivineGradient style={{ width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center" }}>
+          <DivineGradient style={[{ width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center" }, shadows.divine]}>
             <Sparkles size={20} color={colors.primaryForeground} />
           </DivineGradient>
           <View>
@@ -124,8 +124,9 @@ export default function WallpapersPage() {
             <Pressable
               key={f.id}
               onPress={() => setFormatId(f.id)}
-              className={`flex-1 items-center rounded-xl border py-2.5 ${f.id === formatId ? "border-primary bg-primary" : "border-border bg-background/40"}`}
+              className={`flex-1 items-center overflow-hidden rounded-xl border py-2.5 ${f.id === formatId ? "border-primary" : "border-border bg-background/40"}`}
             >
+              {f.id === formatId && <DivineGradient style={StyleSheet.absoluteFill} />}
               <Text className={`font-sans text-xs font-medium ${f.id === formatId ? "text-primary-foreground" : "text-muted-foreground"}`}>{f.label}</Text>
             </Pressable>
           ))}
@@ -157,7 +158,7 @@ export default function WallpapersPage() {
           <Text className="font-sans text-sm font-medium text-foreground">New verse</Text>
         </Pressable>
         <Pressable onPress={download} disabled={saving} className="flex-1 active:scale-[0.99]" style={{ opacity: saving ? 0.6 : 1 }}>
-          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14 }}>
+          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14 }, shadows.divine]}>
             {isPremium ? <Download size={16} color={colors.primaryForeground} /> : <Crown size={16} color={colors.primaryForeground} />}
             <Text className="font-sans text-sm font-semibold text-primary-foreground">{isPremium ? (saving ? "Saving…" : "Save") : "Unlock"}</Text>
           </DivineGradient>

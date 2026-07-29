@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 
 import { Wand2, Sparkles, Send, Crown, Lock } from "lucide-react-native";
 import { usePremium } from "@/lib/store";
 import { readKV, writeKV } from "@/lib/kv";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
@@ -116,25 +116,27 @@ export default function PrayerGen() {
           <Pressable
             onPress={generate}
             disabled={loading || !input.trim()}
-            className="mt-2 flex-row items-center justify-center gap-2 rounded-xl bg-primary py-3 active:scale-[0.99]"
+            className="mt-2 active:scale-[0.99]"
             style={{ opacity: loading || !input.trim() ? 0.6 : 1 }}
           >
-            {loading ? (
-              <>
-                <ActivityIndicator size="small" color={colors.primaryForeground} />
-                <Text className="font-sans text-sm font-semibold text-primary-foreground">Crafting...</Text>
-              </>
-            ) : !isPremium && count >= 1 ? (
-              <>
-                <Lock size={14} color={colors.primaryForeground} />
-                <Text className="font-sans text-sm font-semibold text-primary-foreground">Unlock unlimited</Text>
-              </>
-            ) : (
-              <>
-                <Text className="font-sans text-sm font-semibold text-primary-foreground">Generate prayer</Text>
-                <Send size={14} color={colors.primaryForeground} />
-              </>
-            )}
+            <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 12, paddingVertical: 12 }, shadows.divine]}>
+              {loading ? (
+                <>
+                  <ActivityIndicator size="small" color={colors.primaryForeground} />
+                  <Text className="font-sans text-sm font-semibold text-primary-foreground">Crafting...</Text>
+                </>
+              ) : !isPremium && count >= 1 ? (
+                <>
+                  <Lock size={14} color={colors.primaryForeground} />
+                  <Text className="font-sans text-sm font-semibold text-primary-foreground">Unlock unlimited</Text>
+                </>
+              ) : (
+                <>
+                  <Text className="font-sans text-sm font-semibold text-primary-foreground">Generate prayer</Text>
+                  <Send size={14} color={colors.primaryForeground} />
+                </>
+              )}
+            </DivineGradient>
           </Pressable>
         </GlassCard>
       </FadeUp>
@@ -142,10 +144,10 @@ export default function PrayerGen() {
       {result && (
         <FadeUp delay={0}>
           <GlassCard style={{ marginTop: 16, padding: 24 }}>
-            <View className="flex-row items-center gap-1.5 self-start rounded-full bg-primary px-3 py-1">
+            <DivineGradient style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 }}>
               <Sparkles size={12} color={colors.primaryForeground} />
               <Text className="font-sans text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">Your prayer</Text>
-            </View>
+            </DivineGradient>
             <Text className="mt-4 font-serif text-lg leading-relaxed text-foreground">{result.body}</Text>
             <View className="mt-4 rounded-2xl border border-primary/30 bg-primary/5 p-3">
               <Text className="font-sans text-[10px] uppercase tracking-wider text-primary">Scripture</Text>
