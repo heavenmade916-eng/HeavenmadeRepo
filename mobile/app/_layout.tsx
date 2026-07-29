@@ -10,11 +10,12 @@ import { useFonts } from "expo-font";
 import { Fraunces_500Medium, Fraunces_600SemiBold } from "@expo-google-fonts/fraunces";
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from "@expo-google-fonts/inter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import * as SplashScreen from "expo-splash-screen";
 import Toast from "react-native-toast-message";
 import { View } from "react-native";
 import { supabase } from "@/lib/supabase/client";
+import { hydrateStore } from "@/lib/kv";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -29,10 +30,17 @@ export default function RootLayout() {
     Inter_600SemiBold,
     Inter_700Bold,
   });
+  const [storeHydrated, setStoreHydrated] = useState(false);
 
   useEffect(() => {
-    if (fontsLoaded) SplashScreen.hideAsync().catch(() => {});
-  }, [fontsLoaded]);
+    hydrateStore().finally(() => setStoreHydrated(true));
+  }, []);
+
+  const ready = fontsLoaded && storeHydrated;
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync().catch(() => {});
+  }, [ready]);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -42,7 +50,7 @@ export default function RootLayout() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  if (!fontsLoaded) return null;
+  if (!ready) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
