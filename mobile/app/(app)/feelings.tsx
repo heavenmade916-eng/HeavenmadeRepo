@@ -8,7 +8,7 @@ import { feelings } from "@/lib/app-data";
 import { moodVariants } from "@/lib/content";
 import { useMoodReload, usePremium, useSavedVerses, useStats } from "@/lib/store";
 import { toast } from "@/lib/toast";
-import { colors, shadows } from "@/lib/theme";
+import { colors } from "@/lib/theme";
 import { parseTailwindGradient } from "@/lib/gradient-colors";
 import { AudioButton } from "@/components/app/AudioButton";
 import { PaywallSheet } from "@/components/app/PaywallSheet";
@@ -194,7 +194,7 @@ function Result({ mood, onBack }: { mood: string; onBack: () => void }) {
 
       <Link href="/coach" asChild>
         <Pressable className="mt-3 active:scale-[0.99]">
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
             <MessageCircle size={16} color={colors.primaryForeground} />
             <Text className="font-sans font-semibold text-primary-foreground">Talk to AI Coach</Text>
           </DivineGradient>

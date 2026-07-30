@@ -158,7 +158,7 @@ export default function WallpapersPage() {
           <Text className="font-sans text-sm font-medium text-foreground">New verse</Text>
         </Pressable>
         <Pressable onPress={download} disabled={saving} className="flex-1 active:scale-[0.99]" style={{ opacity: saving ? 0.6 : 1 }}>
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14 }}>
             {isPremium ? <Download size={16} color={colors.primaryForeground} /> : <Crown size={16} color={colors.primaryForeground} />}
             <Text className="font-sans text-sm font-semibold text-primary-foreground">{isPremium ? (saving ? "Saving…" : "Save") : "Unlock"}</Text>
           </DivineGradient>

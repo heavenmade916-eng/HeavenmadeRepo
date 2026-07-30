@@ -12,7 +12,6 @@ import { DivineHalo } from "@/components/primitives/DivineHalo";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
 import { GlowOrb } from "@/components/primitives/GlowOrb";
-import { shadows } from "@/lib/theme";
 
 const features = [
   { icon: InfIcon, title: "Unlimited AI Coach", desc: "Endless faith-based conversations with memory." },
@@ -130,13 +129,13 @@ export default function PremiumPage() {
           </View>
 
           <Pressable onPress={handlePurchase} disabled={purchasing} className="mt-5 active:scale-[0.99]" style={{ opacity: purchasing ? 0.7 : 1 }}>
-            <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+            <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
               {purchasing ? <ActivityIndicator color={colors.primaryForeground} /> : <Sparkles size={16} color={colors.primaryForeground} />}
               <Text className="font-sans font-semibold text-primary-foreground">Start 7-day free trial</Text>
             </DivineGradient>
           </Pressable>
           <Text className="mt-2 text-center font-sans text-[10px] leading-relaxed text-muted-foreground">
-            No payment today.{"\n"}Then {plan === "yearly" ? yearlyPrice : monthlyPrice} after your 7-day free trial.{"\n"}Cancel anytime.
+            No payment today.{"\n"}Then {plan === "yearly" ? yearlyPrice : `${monthlyPrice}/month`} after your 7-day free trial.{"\n"}Cancel anytime.
           </Text>
 
           <Pressable onPress={handlePurchase} disabled={purchasing} className="mt-3 items-center rounded-2xl border border-primary/40 bg-background/40 py-3 active:scale-[0.99]">

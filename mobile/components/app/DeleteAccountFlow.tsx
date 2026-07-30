@@ -10,7 +10,7 @@ import { router } from "expo-router";
 import { AlertTriangle, Check, X } from "lucide-react-native";
 import { supabase } from "@/lib/supabase/client";
 import { clearAllLocalData } from "@/lib/store";
-import { colors, shadows } from "@/lib/theme";
+import { colors } from "@/lib/theme";
 import { DivineGradient } from "@/components/primitives/DivineGradient";
 
 type Step = "reason" | "context" | "confirm";
@@ -219,7 +219,7 @@ function ReasonScreen({
         className="mt-6 active:scale-[0.99]"
         style={{ opacity: reasonId ? 1 : 0.4 }}
       >
-        <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+        <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", borderRadius: 16, paddingVertical: 16 }}>
           <Text className="font-sans text-sm font-semibold text-primary-foreground">Continue</Text>
         </DivineGradient>
       </Pressable>
@@ -275,7 +275,7 @@ function ContextScreen({
         </Pressable>
       )}
       <Pressable onPress={onContinue} className="mt-3 active:scale-[0.99]">
-        <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+        <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", borderRadius: 16, paddingVertical: 16 }}>
           <Text className="font-sans text-sm font-semibold text-primary-foreground">Continue</Text>
         </DivineGradient>
       </Pressable>
@@ -309,7 +309,7 @@ function ConfirmScreen({
       </Pressable>
 
       <View className="mt-4 h-12 w-12 items-center justify-center rounded-2xl bg-red-500/10">
-        <AlertTriangle size={24} color="#f87171" />
+        <AlertTriangle size={24} color={colors.destructive} />
       </View>
       <Text className="mt-4 font-serif text-2xl leading-tight text-foreground">Delete Account</Text>
 

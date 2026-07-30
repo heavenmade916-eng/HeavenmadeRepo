@@ -28,7 +28,7 @@ import { DivineGradient } from "@/components/primitives/DivineGradient";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
 import { GlowOrb } from "@/components/primitives/GlowOrb";
-import { colors } from "@/lib/theme";
+import { colors, shadows } from "@/lib/theme";
 import { parseTailwindGradient } from "@/lib/gradient-colors";
 
 export default function Home() {
@@ -77,10 +77,10 @@ export default function Home() {
       </FadeUp>
 
       <FadeUp delay={60}>
-        <View className="relative mt-6 overflow-hidden rounded-3xl" style={{ ...shadows.divine }}>
+        <View className="relative mt-6 overflow-hidden rounded-3xl">
           <ImageBackground source={dailyVerse.image as ImageSourcePropType} style={{ minHeight: 320 }} resizeMode="cover">
             <LinearGradient
-              colors={["rgba(15,17,32,0.92)", "rgba(15,17,32,0.7)", "rgba(15,17,32,0.1)", "transparent"]}
+              colors={["rgba(4,5,13,0.92)", "rgba(4,5,13,0.7)", "rgba(4,5,13,0.1)", "transparent"]}
               locations={[0, 0.4, 0.85, 1]}
               start={{ x: 0, y: 1 }}
               end={{ x: 0, y: 0 }}
@@ -267,22 +267,12 @@ export default function Home() {
   );
 }
 
-const shadows = {
-  divine: {
-    shadowColor: colors.primary,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.4,
-    shadowRadius: 24,
-    elevation: 10,
-  },
-};
-
 function ActionCard({ href, icon: Icon, title, subtitle }: { href: string; icon: LucideIcon; title: string; subtitle: string }) {
   return (
     <Link href={href as never} asChild>
       <Pressable style={{ width: "47%" }} className="active:scale-[0.97]">
         <GlassCard style={{ padding: 16 }}>
-          <DivineGradient style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" }}>
+          <DivineGradient style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" }}>
             <Icon size={20} color={colors.primaryForeground} strokeWidth={1.8} />
           </DivineGradient>
           <Text className="mt-3 font-sans text-sm font-semibold text-foreground">{title}</Text>

@@ -10,7 +10,7 @@ import { GlowOrb } from "@/components/primitives/GlowOrb";
 import { usePremium } from "@/lib/store";
 import { fetchCurrentOffering } from "@/lib/purchases";
 import { toast } from "@/lib/toast";
-import { colors, shadows } from "@/lib/theme";
+import { colors } from "@/lib/theme";
 
 const benefits = [
   "Unlimited AI Christian Coach",
@@ -167,7 +167,7 @@ export function PaywallSheet({
 
                   <Pressable onPress={handleStartTrial} disabled={purchasing} className="active:scale-[0.99]" style={{ opacity: purchasing ? 0.7 : 1 }}>
                     <DivineGradient
-                      style={[{ marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}
+                      style={{ marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}
                     >
                       {purchasing ? <ActivityIndicator color={colors.primaryForeground} /> : <Sparkles size={16} color={colors.primaryForeground} />}
                       <Text className="font-sans text-sm font-semibold text-primary-foreground">Start 7-day free trial</Text>

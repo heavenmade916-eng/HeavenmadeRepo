@@ -16,7 +16,7 @@ import { GlassCard } from "@/components/primitives/GlassCard";
 import { GlowOrb } from "@/components/primitives/GlowOrb";
 import { usePremium } from "@/lib/store";
 import { readKV, writeKV } from "@/lib/kv";
-import { colors, shadows } from "@/lib/theme";
+import { colors } from "@/lib/theme";
 import { parseTailwindGradient } from "@/lib/gradient-colors";
 import {
   canCompleteToday,
@@ -65,7 +65,7 @@ export function PlanEngine({ plan }: { plan: FaithPlanDef }) {
           <PlanHero plan={plan} borderClassName="border-primary/30" footer={`${plan.duration} days · Premium`} />
         </FadeUp>
         <Pressable onPress={() => setPaywall(true)} className="active:scale-[0.99]">
-          <DivineGradient style={[{ marginTop: 20, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <DivineGradient style={{ marginTop: 20, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
             <Crown size={16} color={colors.primaryForeground} />
             <Text className="font-sans font-semibold text-primary-foreground">Unlock this plan</Text>
           </DivineGradient>
@@ -150,7 +150,7 @@ function Overview({ plan, onStart, starting }: { plan: FaithPlanDef; onStart: ()
 
       <FadeUp delay={120}>
         <Pressable onPress={onStart} disabled={starting} className="mt-5 active:scale-[0.99]" style={{ opacity: starting ? 0.6 : 1 }}>
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
             {starting ? <ActivityIndicator color={colors.primaryForeground} /> : <Sparkles size={16} color={colors.primaryForeground} />}
             <Text className="font-sans font-semibold text-primary-foreground">Start journey</Text>
           </DivineGradient>
@@ -204,7 +204,7 @@ function CheckIn({ plan, stage }: { plan: FaithPlanDef; stage: "start" | "end" }
           className="mt-6 active:scale-[0.99]"
           style={{ opacity: saveCheckIn.isPending ? 0.6 : 1 }}
         >
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
             {saveCheckIn.isPending ? <ActivityIndicator color={colors.primaryForeground} /> : <Sparkles size={16} color={colors.primaryForeground} />}
             <Text className="font-sans font-semibold text-primary-foreground">Continue</Text>
           </DivineGradient>
@@ -311,7 +311,7 @@ function DayScreen({
             className="mt-5 active:scale-[0.99]"
             style={{ opacity: completeDay.isPending ? 0.6 : 1 }}
           >
-            <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+            <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
               {completeDay.isPending ? <ActivityIndicator color={colors.primaryForeground} /> : <Check size={16} color={colors.primaryForeground} />}
               <Text className="font-sans text-sm font-semibold text-primary-foreground">Mark day complete</Text>
             </DivineGradient>
@@ -357,7 +357,7 @@ function Milestone({
       </FadeUp>
       <FadeUp delay={120}>
         <Pressable onPress={onContinue} className="mt-8 active:scale-[0.99]">
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
             <Sparkles size={16} color={colors.primaryForeground} />
             <Text className="font-sans font-semibold text-primary-foreground">Continue</Text>
           </DivineGradient>
@@ -415,7 +415,7 @@ function Completion({
 
       <FadeUp delay={120}>
         <Pressable onPress={() => router.push("/plans")} className="mt-6 active:scale-[0.99]">
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
             <Text className="font-sans font-semibold text-primary-foreground">Explore another plan</Text>
           </DivineGradient>
         </Pressable>

@@ -121,7 +121,7 @@ export default function SettingsPage() {
         onPress={() => setDeleteOpen(true)}
         className="mb-4 mt-3 flex-row items-center justify-center gap-2 rounded-2xl border border-red-500/25 bg-red-500/5 py-3 active:scale-[0.99]"
       >
-        <Trash2 size={16} color="#f87171" />
+        <Trash2 size={16} color={colors.destructive} />
         <Text className="font-sans text-sm font-medium text-red-400">Delete Account</Text>
       </Pressable>
 

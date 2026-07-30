@@ -93,7 +93,7 @@ export default function Profile() {
                 </DivineGradient>
                 <Text className="mt-3 font-serif text-xl text-foreground">Unlock the full journey</Text>
                 <Text className="mt-1 font-sans text-xs text-muted-foreground">Unlimited AI coach · 10 mood reloads · 9 faith plans · Voice prayers · Wallpapers</Text>
-                <DivineGradient style={[{ marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }, shadows.divine]}>
+                <DivineGradient style={{ marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }}>
                   <Sparkles size={16} color={colors.primaryForeground} />
                   <Text className="font-sans text-sm font-semibold text-primary-foreground">Start 7-day free trial</Text>
                 </DivineGradient>

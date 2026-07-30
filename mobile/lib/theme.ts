@@ -39,13 +39,17 @@ export const gradients = {
 };
 
 export const shadows = {
-  // --shadow-divine
+  // --shadow-divine: CSS uses a -20px spread on both layers, which keeps the
+  // glow tight and mostly invisible against a dark backdrop. RN's shadow API
+  // has no spread control, so a literal port of the CSS radius/opacity reads
+  // as a much more visible halo than the web app actually shows. Toned down
+  // to approximate the same barely-there bloom.
   divine: {
     shadowColor: colors.primary,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.45,
-    shadowRadius: 30,
-    elevation: 14,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.18,
+    shadowRadius: 12,
+    elevation: 4,
   },
   // --shadow-glass
   glass: {

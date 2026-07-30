@@ -25,6 +25,7 @@ import { DivineHalo } from "@/components/primitives/DivineHalo";
 import { FadeUp } from "@/components/primitives/FadeUp";
 import { GlassCard } from "@/components/primitives/GlassCard";
 import { Particles } from "@/components/primitives/Particles";
+import { TextDivine } from "@/components/primitives/TextDivine";
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -95,16 +96,18 @@ export default function AuthScreen() {
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         className="flex-1"
-        style={{ paddingTop: insets.top + 40, paddingBottom: insets.bottom + 24, paddingHorizontal: 24 }}
+        style={{ paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24, paddingHorizontal: 24 }}
       >
         <View className="flex-1 items-center justify-center">
           <FadeUp>
             <DivineHalo>
-              <DivineGradient style={{ width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center" }}>
+              <DivineGradient style={{ width: 64, height: 64, borderRadius: 24, alignItems: "center", justifyContent: "center" }}>
                 <Sparkles size={32} color={colors.primaryForeground} strokeWidth={1.5} />
               </DivineGradient>
             </DivineHalo>
-            <Text className="mt-6 text-center font-serif text-5xl text-divine">HeavenMade</Text>
+            <TextDivine style={{ marginTop: 24, textAlign: "center", fontFamily: "Fraunces_500Medium", fontSize: 48, lineHeight: 48 }}>
+              HeavenMade
+            </TextDivine>
             <Text className="mt-3 max-w-xs text-center font-sans text-sm leading-relaxed text-muted-foreground">
               Faith made beautiful. A sanctuary of prayer, Scripture, and peace — crafted for the moments that matter.
             </Text>

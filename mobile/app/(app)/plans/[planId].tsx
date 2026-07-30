@@ -63,7 +63,7 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
           </View>
         </FadeUp>
         <Pressable onPress={() => setPaywall(true)} className="mt-5 active:scale-[0.99]">
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
             <Crown size={16} color={colors.primaryForeground} />
             <Text className="font-sans font-semibold text-primary-foreground">Unlock this plan</Text>
           </DivineGradient>
@@ -103,7 +103,7 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
 
       {!prog && (
         <Pressable onPress={() => start(plan.id)} className="mt-4 active:scale-[0.99]">
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 12 }}>
             <Sparkles size={16} color={colors.primaryForeground} />
             <Text className="font-sans text-sm font-semibold text-primary-foreground">Start day 1</Text>
           </DivineGradient>
@@ -167,7 +167,7 @@ function LegacyPlanDetail({ plan }: { plan: FaithPlan }) {
             <Text className="font-sans text-sm font-semibold text-primary">Day complete</Text>
           </View>
         ) : (
-          <DivineGradient style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }, shadows.divine]}>
+          <DivineGradient style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 16 }}>
             <Check size={16} color={colors.primaryForeground} />
             <Text className="font-sans text-sm font-semibold text-primary-foreground">Mark day complete</Text>
           </DivineGradient>
