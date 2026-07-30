@@ -16,8 +16,9 @@ export function GridBackground() {
             <Line x1={0} y1={0} x2={cell} y2={0} stroke="rgba(251,192,68,0.06)" strokeWidth={1} />
             <Line x1={0} y1={0} x2={0} y2={cell} stroke="rgba(251,192,68,0.06)" strokeWidth={1} />
           </Pattern>
-          <RadialGradient id="fadeGrad" cx="50%" cy="35%" r="65%">
+          <RadialGradient id="fadeGrad" cx="50%" cy="50%" r="70%">
             <Stop offset="0%" stopColor="#ffffff" stopOpacity={1} />
+            <Stop offset="30%" stopColor="#ffffff" stopOpacity={1} />
             <Stop offset="80%" stopColor="#ffffff" stopOpacity={0} />
           </RadialGradient>
           <Mask id="fadeMask">

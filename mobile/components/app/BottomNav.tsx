@@ -36,7 +36,7 @@ export function BottomNav() {
               <Link key={to} href={to} asChild>
                 <Pressable className="flex-1 items-center gap-1 rounded-xl py-1.5 active:scale-90">
                   <View
-                    style={active ? { ...shadows.divine } : undefined}
+                    style={active ? { ...shadows.divine, transform: [{ scale: 1.05 }] } : undefined}
                     className="relative h-10 w-10 items-center justify-center rounded-2xl"
                   >
                     {active ? (
